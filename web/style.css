@@ -2042,3 +2042,12 @@ body.touch-mode #viewer:has(#mouseDock:not([hidden]):not(.dock-hidden)) #transfe
     transition-delay: 0s !important;
   }
 }
+
+.sourceLink {
+  display: block;
+  margin-top: 14px;
+  font-size: 11px;
+  text-align: center;
+  color: inherit;
+  opacity: 0.55;
+}

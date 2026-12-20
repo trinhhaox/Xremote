@@ -27,7 +27,7 @@ final class HostHTTPServerTests: XCTestCase {
     private let index = Data("<!doctype html><title>HTTP contract fixture</title>".utf8)
 
     override func setUp() async throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("TailRemote-contract-\(UUID())")
+        root = FileManager.default.temporaryDirectory.appendingPathComponent("Xremote-contract-\(UUID())")
         uploads = root.appendingPathComponent("uploads")
         try FileManager.default.createDirectory(at: uploads, withIntermediateDirectories: true)
         let webRoot = root.appendingPathComponent("Web")
@@ -766,12 +766,12 @@ final class HostHTTPServerTests: XCTestCase {
     }
 
     func testDynamicAppleTouchIconRenderedFromIcns() async throws {
-        // Locate Packaging/TailRemote.icns relative to this test file.
+        // Locate Packaging/Xremote.icns relative to this test file.
         let icnsURL = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent() // HostHTTPServerTests
             .deletingLastPathComponent() // Tests
             .deletingLastPathComponent() // macos
-            .appendingPathComponent("Packaging/TailRemote.icns")
+            .appendingPathComponent("Packaging/Xremote.icns")
         XCTAssertTrue(FileManager.default.fileExists(atPath: icnsURL.path))
 
         let rendered = try XCTUnwrap(HostHTTPServer.renderAppleTouchIconPNG(from: icnsURL))

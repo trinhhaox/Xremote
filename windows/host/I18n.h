@@ -6,7 +6,7 @@
 namespace tv::i18n {
 
 struct LanguageOption {
-    const char* code;       // "system", "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt"
+    const char* code;       // "system", "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt", "vi"
     const wchar_t* label;   // Native display name (for "system", use localized followSystem label)
 };
 

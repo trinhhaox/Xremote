@@ -1,4 +1,6 @@
-export const I18N_VERSION = '7b5fcc04e517';
+import { VI_DICT } from './i18n-vi.js';
+
+export const I18N_VERSION = 'aeaafc53ff95';
 
 export const SUPPORTED_LOCALES = [
   'en',
@@ -10,10 +12,11 @@ export const SUPPORTED_LOCALES = [
   'fr',
   'es',
   'pt',
+  'vi',
 ];
 
 const SUPPORTED_SET = new Set(SUPPORTED_LOCALES);
-const DEFAULT_CDN_BASE = 'https://dl.tailremote.com/i18n';
+const DEFAULT_CDN_BASE = 'https://raw.githubusercontent.com/trinhhaox/tailremote/main/web/i18n';
 const DEFAULT_FETCH_TIMEOUT_MS = 4000;
 const STORAGE_PREFIX = 'tailremote.i18n.';
 
@@ -58,7 +61,7 @@ const EN_DICT = {
   "conn.diagNoVideo": "Connected · waiting for video…",
   "conn.diagDecode": "Connected · starting video…",
   "conn.addVirtual": "Add virtual display",
-  "conn.sameDevice": "This is your own desktop. Choose another desktop from the TailRemote menu.",
+  "conn.sameDevice": "This is your own desktop. Choose another desktop from the Xremote menu.",
   "conn.displayGone": "This display is no longer connected.",
   "conn.needScreenPerm": "Enable Screen Recording on the host to view its desktop.",
   "conn.noDisplay": "No display connected on this device.",
@@ -106,7 +109,7 @@ const EN_DICT = {
   "panel.off": "Off",
   "panel.on": "On",
   "panel.sendCad": "Send Ctrl+Alt+Del",
-  "sas.requiresUnlock": "Enable Remote Unlock in the Windows TailRemote app to send Ctrl+Alt+Del.",
+  "sas.requiresUnlock": "Enable Remote Unlock in the Windows Xremote app to send Ctrl+Alt+Del.",
   "panel.advanced": "Advanced & diagnostics",
   "panel.codec": "Codec",
   "panel.hdr": "HDR",
@@ -124,7 +127,7 @@ const EN_DICT = {
   "time.dayAgo": "{n}d ago",
   "wol.sentVia": "Wake packet sent via {host}",
   "wol.failed": "Could not wake device",
-  "panel.relayFixPrompt": "Read https://tailremote.com/SKILL.md and diagnose why TailRemote on {host} is relayed via {path}{detail}, then help me switch to a direct P2P connection.",
+  "panel.relayFixPrompt": "Read https://github.com/trinhhaox/tailremote/blob/main/SKILL.md and diagnose why Xremote on {host} is relayed via {path}{detail}, then help me switch to a direct P2P connection.",
   "mode.retina": "Retina",
   "mode.retinaAria": "Retina scaling",
   "mode.retinaNote": "macOS uses 1× or 2× scaling.",
@@ -178,9 +181,10 @@ const EN_DICT = {
   "update.reconnectingSub": "Reconnecting automatically once the host restarts.",
   "update.completedToast": "Host updated to v{version}",
   "update.failed": "Host update failed.",
+  "about.source": "Source code (AGPL-3.0)",
 };
 
-const packs = Object.create(null);
+const packs = Object.assign(Object.create(null), { vi: VI_DICT });
 const inFlight = new Map();
 const listeners = new Set();
 let localeOverride = null;
@@ -310,7 +314,7 @@ export function detectBrowserLanguage() {
 }
 
 currentLang = detectBrowserLanguage();
-if (currentLang !== 'en') {
+if (currentLang !== 'en' && !packs[currentLang]) {
   const cached = readCachedPack(currentLang);
   if (cached) packs[currentLang] = cached;
 }
@@ -434,7 +438,7 @@ export function initLanguage() {
 
 export function localizeError(raw, code, status) {
   if (code === 'vdd-not-installed') {
-    return "Virtual display isn't installed yet. Add it in TailRemote on Windows.";
+    return "Virtual display isn't installed yet. Add it in Xremote on Windows.";
   }
   if (code === 'reverse-control') {
     return 'Another device is already controlling this host.';

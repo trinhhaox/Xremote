@@ -14,12 +14,12 @@
 namespace tv::i18n {
 namespace {
 
-constexpr int kLangCount = 9;
+constexpr int kLangCount = 10;
 constexpr size_t kKeyCount = static_cast<size_t>(Key::Count);
 constexpr size_t kLocalizedCount = static_cast<size_t>(Key::DirectStatusNoInterface);
 
 constexpr std::array<const char*, kLangCount> kLangCodes = {
-    "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt"
+    "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt", "vi"
 };
 
 int langIndex(std::string_view code) {
@@ -48,6 +48,7 @@ const char* matchLangTag(std::string_view lower, bool includeUnderscore) {
     if (lower.starts_with("fr")) return "fr";
     if (lower.starts_with("es")) return "es";
     if (lower.starts_with("pt")) return "pt";
+    if (lower.starts_with("vi")) return "vi";
     if (lower.starts_with("en")) return "en";
     return nullptr;
 }
@@ -857,6 +858,96 @@ constexpr char kPtBlob[] =
     "há {n} h\0"
     "há {n} d\0";
 
+constexpr char kViBlob[] =
+    "TailRemote\0"
+    "Mở TailRemote\0"
+    "Có bản cập nhật (v{version})…\0"
+    "Thoát\0"
+    "Đang khởi động…\0"
+    "Ngoại tuyến\0"
+    "Không có màn hình\0"
+    "Sẵn sàng\0"
+    "{n} kết nối\0"
+    "Chia sẻ máy tính này\0"
+    "Máy tính này\0"
+    "Đang khởi động máy chủ Windows…\0"
+    "Đang chờ máy chủ Windows…\0"
+    "Quét bằng điện thoại hoặc sao chép liên kết\0"
+    "Đang kết nối Tailscale…\0"
+    "Hãy kết nối hoặc bật một màn hình để chia sẻ máy tính này.\0"
+    "Sao chép liên kết\0"
+    "Đã sao chép\0"
+    "Mạng trực tiếp\0"
+    "Cho phép cả Wi-Fi, EasyTier, NetBird hoặc WireGuard\0"
+    "Mọi giao diện mạng đang bật · chọn địa chỉ để chia sẻ\0"
+    "Nhấp để đổi cổng\0"
+    "Cổng mạng trực tiếp\0"
+    "1024–65535 (trừ 7443 và 17581)\0"
+    "Áp dụng\0"
+    "Đặt lại liên kết chia sẻ và mã truy cập\0"
+    "Cổng phải từ 1024 đến 65535 (trừ 7443 và 17581).\0"
+    "Thiết bị của tôi\0"
+    "Đang tìm thiết bị…\0"
+    "Chưa có thiết bị nào khác. Hãy mở TailRemote trên máy tính khác.\0"
+    "Trực tuyến\0"
+    "Trực tuyến gần đây\0"
+    "Kết nối\0"
+    "Đã kết nối\0"
+    "Đang điều khiển máy tính này\0"
+    "Hiện\0"
+    "Kết nối tới {name}, đang trực tuyến\0"
+    "Kết nối tới {name}, trực tuyến gần đây\0"
+    "Mở khóa từ xa\0"
+    "Cho phép xem và mở khóa màn hình khóa Windows, trả lời hộp thoại UAC\0"
+    "Mở khi đăng nhập\0"
+    "Theo hệ thống\0"
+    "Kiểm tra cập nhật…\0"
+    "Có bản cập nhật\0"
+    "Bạn đang dùng bản mới nhất\0"
+    "TailRemote {version} hiện là phiên bản mới nhất.\0"
+    "Đang tải bản cập nhật…\0"
+    "Đang kiểm tra bản cập nhật…\0"
+    "Đang cài bản cập nhật…\0"
+    "Cập nhật ngay\0"
+    "Để sau\0"
+    "Thêm màn hình ảo\0"
+    "Xóa màn hình ảo\0"
+    "Cài màn hình ảo\0"
+    "Cài thành phần màn hình ảo miễn phí để tạo màn hình khớp với thiết bị từ xa của bạn.\0"
+    "Cài đặt\0"
+    "Hủy\0"
+    "Đang tải trình điều khiển màn hình ảo…\0"
+    "Đang kiểm tra tệp tải về…\0"
+    "Đang cài trình điều khiển (hãy chấp nhận hộp thoại UAC)…\0"
+    "Điều khiển Windows từ xa nhanh và riêng tư\0"
+    "Cho phép mở khóa từ xa và điều khiển UAC (Khuyên dùng)\0"
+    "Tạo lối tắt trên màn hình nền\0"
+    "Thay đổi…\0"
+    "Quyền riêng tư và điều khoản\0"
+    "Cài đặt\0"
+    "Đang cài TailRemote…\0"
+    "Đã cài TailRemote\0"
+    "Mở TailRemote\0"
+    "Gỡ cài đặt TailRemote\0"
+    "Gỡ TailRemote, dịch vụ nền và quy tắc tường lửa khỏi máy tính này.\0"
+    "Gỡ cài đặt\0"
+    "Đang gỡ TailRemote…\0"
+    "Đã gỡ TailRemote.\0"
+    "Đóng\0"
+    "Bật chứng chỉ HTTPS trong trang quản trị Tailscale\0"
+    "Mở trang quản trị\0"
+    "Sao chép cho AI\0"
+    "Đã sao chép · Dán vào AI\0"
+    "Ngoại tuyến\0"
+    "Đánh thức\0"
+    "Đã gửi lệnh đánh thức qua {host}\0"
+    "Không có máy trung chuyển trong LAN\0"
+    "Đánh thức thất bại\0"
+    "vừa xong\0"
+    "{n} phút trước\0"
+    "{n} giờ trước\0"
+    "{n} ngày trước\0";
+
 struct LocaleBlob {
     const char* data;
     uint16_t size;
@@ -873,6 +964,7 @@ constexpr std::array<LocaleBlob, kLangCount> kBlobs = {{
     {kFrBlob, static_cast<uint16_t>(sizeof(kFrBlob) - 1), static_cast<uint16_t>(kLocalizedCount)},
     {kEsBlob, static_cast<uint16_t>(sizeof(kEsBlob) - 1), static_cast<uint16_t>(kLocalizedCount)},
     {kPtBlob, static_cast<uint16_t>(sizeof(kPtBlob) - 1), static_cast<uint16_t>(kLocalizedCount)},
+    {kViBlob, static_cast<uint16_t>(sizeof(kViBlob) - 1), static_cast<uint16_t>(kLocalizedCount)},
 }};
 
 constexpr bool validateAllBlobs() {
@@ -921,6 +1013,7 @@ const std::vector<LanguageOption>& allOptions() {
         {"fr",      L"Français"},
         {"es",      L"Español"},
         {"pt",      L"Português"},
+        {"vi",      L"Tiếng Việt"},
     };
     return opts;
 }

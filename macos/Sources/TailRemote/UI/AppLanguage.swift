@@ -37,7 +37,7 @@ final class AppLanguage {
         }
         let base = lower.replacingOccurrences(of: "_", with: "-").split(separator: "-").first.map(String.init) ?? lower
         switch base {
-        case "en", "ja", "ko", "de", "fr", "es", "pt":
+        case "en", "ja", "ko", "de", "fr", "es", "pt", "vi":
             return base
         default:
             return nil

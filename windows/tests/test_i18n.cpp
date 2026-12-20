@@ -20,7 +20,7 @@ static int g_checks = 0;
 
 static void testAllLocalesAndKeys() {
     constexpr const char* kLocales[] = {
-        "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt"
+        "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt", "vi"
     };
     const size_t keyCount = static_cast<size_t>(Key::Count);
     const size_t localizedCount = static_cast<size_t>(Key::DirectStatusNoInterface);
@@ -62,7 +62,7 @@ static void testAllLocalesAndKeys() {
 }
 
 static void testPreferencesAndFormat() {
-    CHECK(allOptions().size() == 10);
+    CHECK(allOptions().size() == 11);
     CHECK(!isSupportedLanguage("system"));
     CHECK(!isSupportedLanguage("xx"));
     CHECK(normalizePreference("") == "system");
@@ -76,6 +76,7 @@ static void testPreferencesAndFormat() {
     CHECK(normalizePreference("fr-FR") == "fr");
     CHECK(normalizePreference("es-MX") == "es");
     CHECK(normalizePreference("pt-BR") == "pt");
+    CHECK(normalizePreference("vi-VN") == "vi");
     CHECK(normalizePreference("en-US") == "en");
     CHECK(normalizePreference("xx-YY") == "system");
     CHECK(resolveLanguage("ja-JP") == "ja");

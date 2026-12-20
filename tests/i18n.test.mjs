@@ -353,7 +353,7 @@ test('async locale pack does not clobber dynamically mutated connectionTitle or 
   );
 });
 
-test('all 8 external locale JSON packs load and apply cleanly', async () => {
+test('all non-English locale packs load and apply cleanly', async () => {
   await withEnv(
     {
       languages: ['en-US'],
@@ -379,4 +379,30 @@ test('all 8 external locale JSON packs load and apply cleanly', async () => {
       assert.equal(dom.doc.documentElement.lang, 'en');
     },
   );
+});
+
+test('vi pack is bundled, complete, and applies synchronously with zero fetch', async () => {
+  let fetchCalls = 0;
+  await withEnv(
+    {
+      languages: ['vi-VN'],
+      fetchImpl: async () => {
+        fetchCalls++;
+        throw new Error('fetch must not be called for vi');
+      },
+    },
+    async ({ mod, dom, storage }) => {
+      const pending = mod.initLanguage();
+      assert.equal(dom.doc.documentElement.lang, 'vi');
+      assert.equal(dom.elConnect.textContent, 'Kết nối');
+      assert.equal(await pending, true);
+      assert.equal(fetchCalls, 0);
+      assert.equal(storage._keys().length, 0);
+    },
+  );
+  const { VI_DICT } = await import('../web/i18n-vi.js');
+  const de = JSON.parse(fs.readFileSync(path.join(I18N_PACKS_DIR, 'de.json'), 'utf8'));
+  const vars = (s) => (s.match(/\{\w+\}/g) || []).sort();
+  assert.deepEqual(Object.keys(VI_DICT).sort(), Object.keys(de).sort());
+  for (const key of Object.keys(de)) assert.deepEqual(vars(VI_DICT[key]), vars(de[key]), key);
 });
