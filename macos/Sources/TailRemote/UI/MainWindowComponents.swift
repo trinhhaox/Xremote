@@ -10,6 +10,12 @@ enum HubTheme {
     static let maxManualHeight: CGFloat = 680
     static let titlebarHeight: CGFloat = 44
 
+    /// Xremote indigo, shared with the iOS app: indigo 600 in light mode, a lighter indigo in dark mode so small text stays readable.
+    static let brand = NSColor(name: "XremoteBrand") { appearance in
+        isDark(appearance)
+            ? NSColor(srgbRed: 0x74 / 255.0, green: 0x77 / 255.0, blue: 0xF5 / 255.0, alpha: 1)
+            : NSColor(srgbRed: 0x4F / 255.0, green: 0x46 / 255.0, blue: 0xE5 / 255.0, alpha: 1)
+    }
     static let successGreen = NSColor(srgbRed: 0.11, green: 0.66, blue: 0.33, alpha: 1.0)
     static let lightWindowBg = NSColor(srgbRed: 250.0 / 255.0, green: 250.0 / 255.0, blue: 252.0 / 255.0, alpha: 1.0)
 

@@ -7,8 +7,13 @@ fail() {
     exit 1
 }
 
+# Notarize either with a notarytool keychain profile (NOTARY_PROFILE) or through the Apple account
+# signed in to Xcode (XCODE_NOTARIZE_TEAM=<team id>, see notarize-with-xcode.sh).
+if [[ -z "${NOTARY_PROFILE:-}" && -z "${XCODE_NOTARIZE_TEAM:-}" ]]; then
+    fail "NOTARY_PROFILE or XCODE_NOTARIZE_TEAM is required for official macOS releases. Store credentials with 'xcrun notarytool store-credentials <profile> --apple-id <email> --team-id <TEAM_ID> --password <app-specific-password>' and pass NOTARY_PROFILE=<profile>, or pass XCODE_NOTARIZE_TEAM=<TEAM_ID> to notarize with the account signed in to Xcode."
+fi
 if [[ -z "${NOTARY_PROFILE:-}" ]]; then
-    fail "NOTARY_PROFILE is required for official macOS releases. Store credentials with 'xcrun notarytool store-credentials <profile> --apple-id <email> --team-id <TEAM_ID> --password <app-specific-password>' and pass NOTARY_PROFILE=<profile>."
+    APPLE_TEAM_ID=${APPLE_TEAM_ID:-$XCODE_NOTARIZE_TEAM}
 fi
 
 identities=$(security find-identity -v -p codesigning 2>&1) || fail "failed to query codesigning identities from keychain"
@@ -74,6 +79,10 @@ verify_codesign_metadata() {
     fi
 }
 
+if [[ -z "${NOTARY_PROFILE:-}" ]]; then
+    ./notarize-with-xcode.sh "$app" "$XCODE_NOTARIZE_TEAM"
+fi
+
 rm -f "$zip_path" "$tar_xz_path" "$dmg_path"
 rm -rf "$staging"
 mkdir -p "$staging"
@@ -85,10 +94,12 @@ rm -rf "$staging"
 
 codesign --force --sign "$SIGN_IDENTITY" --timestamp "$dmg_path"
 
-echo "Submitting $dmg_path for Apple notarization (profile: $NOTARY_PROFILE)..."
-xcrun notarytool submit "$dmg_path" --keychain-profile "$NOTARY_PROFILE" --wait
-xcrun stapler staple "$dmg_path"
-xcrun stapler staple "$app"
+if [[ -n "${NOTARY_PROFILE:-}" ]]; then
+    echo "Submitting $dmg_path for Apple notarization (profile: $NOTARY_PROFILE)..."
+    xcrun notarytool submit "$dmg_path" --keychain-profile "$NOTARY_PROFILE" --wait
+    xcrun stapler staple "$dmg_path"
+    xcrun stapler staple "$app"
+fi
 
 codesign --verify --deep --strict "$app"
 verify_codesign_metadata "$app" 1
@@ -97,8 +108,11 @@ spctl -a -t exec -vvv "$app"
 
 codesign --verify --strict "$dmg_path"
 verify_codesign_metadata "$dmg_path" 0
-xcrun stapler validate "$dmg_path"
-spctl -a -t open --context context:primary-signature -vvv "$dmg_path"
+# Through Xcode only the app is notarized; the signed disk image carries the stapled app.
+if [[ -n "${NOTARY_PROFILE:-}" ]]; then
+    xcrun stapler validate "$dmg_path"
+    spctl -a -t open --context context:primary-signature -vvv "$dmg_path"
+fi
 
 ditto -c -k --norsrc --noextattr --keepParent "$app" "$zip_path"
 package_tar_xz

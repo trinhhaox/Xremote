@@ -53,6 +53,19 @@ final class HubViewController: NSViewController {
     private var lastFooterAppVersion: String?
     private let displayErrorLabel = HubTheme.makeLabel("", size: 12, color: .systemRed)
     let remoteUnlockCheckbox = NSButton(checkboxWithTitle: "", target: nil, action: nil)
+    private lazy var languageButton: HubActionControl = {
+        let btn = makeFooterHoverControl(hoverTint: .secondaryLabelColor, hoverAlpha: 0.12)
+        let icon = HubTheme.makeSymbolView("globe", size: 13, weight: .semibold, tint: .secondaryLabelColor)
+        btn.addSubview(icon)
+        btn.pinSize(width: 24, height: 22)
+        icon.pinCenter(in: btn)
+        btn.onClick = { [weak self, weak btn] in
+            guard let self, let btn else { return }
+            AppLanguage.shared.makeMenu(target: self, action: #selector(self.chooseLanguage(_:)))
+                .popUp(positioning: nil, at: NSPoint(x: 0, y: btn.bounds.height + 4), in: btn)
+        }
+        return btn
+    }()
     let launchAtLoginCheckbox = NSButton(checkboxWithTitle: "", target: nil, action: nil)
 
     private var observers: [NSObjectProtocol] = []
@@ -208,6 +221,7 @@ final class HubViewController: NSViewController {
             footerUpdateBox,
             displayErrorLabel,
             HubTheme.makeSpacer(),
+            languageButton,
             remoteUnlockCheckbox,
             launchAtLoginCheckbox
         ], orientation: .horizontal, alignment: .centerY, spacing: 12)
@@ -357,6 +371,8 @@ final class HubViewController: NSViewController {
         remoteUnlockCheckbox.toolTip = lang.t("footer.remoteUnlockHelp")
 
         launchAtLoginCheckbox.attributedTitle = NSAttributedString(string: lang.t("footer.launchAtLogin"), attributes: checkboxAttrs)
+        languageButton.toolTip = lang.t("menu.language")
+        languageButton.customAccessibilityLabel = lang.t("menu.language")
         launchAtLoginCheckbox.state = state.launchAtLogin ? .on : .off
 
         notifyDesiredHeight()
@@ -372,6 +388,11 @@ final class HubViewController: NSViewController {
         btn.layer?.cornerCurve = .continuous
         btn.hoverFill = (hoverTint, 0, hoverAlpha)
         return btn
+    }
+
+    @objc private func chooseLanguage(_ sender: NSMenuItem) {
+        AppLanguage.shared.choose(sender.representedObject as? String)
+        AppDelegate.installMainMenu(on: NSApp)
     }
 
     private func makeFooterIconButton(symbol: String, size: CGFloat, tint: NSColor, tooltip: String, a11y: String, onClick: @escaping () -> Void) -> NSView {
@@ -427,7 +448,7 @@ final class HubViewController: NSViewController {
         switch state.updaterState {
         case .available(let release):
             let text = lang.t("menu.updateAvailable", ["version": release.version])
-            next = makeFooterIconButton(symbol: "arrow.up.circle.fill", size: 16, tint: .controlAccentColor, tooltip: text, a11y: text) {
+            next = makeFooterIconButton(symbol: "arrow.up.circle.fill", size: 16, tint: HubTheme.brand, tooltip: text, a11y: text) {
                 updater.presentAvailableUpdate(release)
             }
         case .downloading(let version, let progress):

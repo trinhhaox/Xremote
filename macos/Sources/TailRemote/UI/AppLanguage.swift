@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 
 @MainActor
 final class AppLanguage {
@@ -12,7 +12,33 @@ final class AppLanguage {
         }
     }
 
-    private init() {}
+    private static let choiceKey = "AppLanguageChoice"
+    /// Languages offered in the language menus; other supported languages still follow the system.
+    static let choices: [(code: String, name: String)] = [("vi", "Tiếng Việt"), ("en", "English")]
+
+    private init() {
+        overrideCode = UserDefaults.standard.string(forKey: Self.choiceKey).flatMap(Self.matchSupported)
+    }
+
+    /// Saves the user's pick (nil follows the system) and applies it straight away.
+    func choose(_ code: String?) {
+        UserDefaults.standard.set(code, forKey: Self.choiceKey)
+        overrideCode = code
+    }
+
+    /// A "Language" menu: follow the system, or one of `choices`, with the current pick checked.
+    func makeMenu(target: AnyObject, action: Selector) -> NSMenu {
+        let menu = NSMenu()
+        let options: [(String?, String)] = [(nil, t("menu.languageSystem"))] + Self.choices.map { ($0.code, $0.name) }
+        for (code, title) in options {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+            item.target = target
+            item.representedObject = code
+            item.state = code == overrideCode ? .on : .off
+            menu.addItem(item)
+        }
+        return menu
+    }
 
     nonisolated static func resolveSystem(_ preferredLanguages: [String] = Locale.preferredLanguages) -> String {
         for raw in preferredLanguages {

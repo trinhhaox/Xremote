@@ -6,9 +6,9 @@
   --faint: #a1a1aa;
   --line: #27272a;
   --line-strong: #3f3f46;
-  --accent: #3b82f6;
-  --accent-soft: rgba(59, 130, 246, 0.16);
-  --accent-ink: #93c5fd;
+  --accent: #6366f1;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-ink: #a5b4fc;
   font:
     15px/1.45 -apple-system,
     BlinkMacSystemFont,
@@ -213,8 +213,8 @@ body.view-mode {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(96, 165, 250, 0.25);
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.25);
 }
 #connection.failed .connectionBadge {
   background: rgba(239, 68, 68, 0.16);
@@ -234,7 +234,7 @@ body.view-mode {
   height: 22px;
   border-radius: 50%;
   border: 2.5px solid rgba(255, 255, 255, 0.18);
-  border-top-color: #60a5fa;
+  border-top-color: #818cf8;
   animation: spin 0.8s linear infinite;
 }
 #connection.failed .spinner {
@@ -286,12 +286,12 @@ body.view-mode {
   outline: none;
 }
 #authToken:focus {
-  border-color: #60a5fa;
+  border-color: #818cf8;
   background: rgba(255, 255, 255, 0.12);
 }
 #authSubmit {
-  background: #2563eb;
-  border-color: #3b82f6;
+  background: #4f46e5;
+  border-color: #6366f1;
   color: #ffffff;
   padding: 8px 20px;
   font-size: 13.5px;
@@ -299,8 +299,8 @@ body.view-mode {
   border-radius: 999px;
 }
 #authSubmit:hover {
-  background: #1d4ed8;
-  border-color: #60a5fa;
+  background: #4338ca;
+  border-color: #818cf8;
 }
 .authError {
   margin: 0;
@@ -319,8 +319,8 @@ body.view-mode {
   display: none;
 }
 #connection :is(#reconnect, #switchDirection) {
-  background: #2563eb;
-  border-color: #3b82f6;
+  background: #4f46e5;
+  border-color: #6366f1;
   color: #ffffff;
   padding: 8px 20px;
   font-size: 13.5px;
@@ -328,8 +328,8 @@ body.view-mode {
   border-radius: 999px;
 }
 #connection :is(#reconnect, #switchDirection):hover {
-  background: #1d4ed8;
-  border-color: #60a5fa;
+  background: #4338ca;
+  border-color: #818cf8;
 }
 #connection :is(#addVirtualButton, #keepDirection, #copyForAI, #dataSaverButton, #fallbackH264Button) {
   display: inline-flex;
@@ -427,8 +427,8 @@ body.view-mode {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #60a5fa;
-  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+  background: #818cf8;
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.25);
   flex: none;
 }
 #toolbar #qualityButton .btnLabel {
@@ -482,10 +482,10 @@ body.view-mode {
 #toolbar #updateButton[data-state='downloading'],
 #toolbar #updateButton[data-state='verifying'],
 #toolbar #updateButton[data-state='installing'] {
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.22);
-  border-color: rgba(96, 165, 250, 0.5);
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.22);
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.22);
+  border-color: rgba(129, 140, 248, 0.5);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.22);
 }
 #toolbar #updateButton .update-progress {
   display: none;
@@ -540,9 +540,9 @@ body.view-mode {
   font-size: 11.5px;
   font-weight: 550;
   font-variant-numeric: tabular-nums;
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.16);
-  border: 1px solid rgba(96, 165, 250, 0.25);
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.16);
+  border: 1px solid rgba(129, 140, 248, 0.25);
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -571,7 +571,7 @@ body.view-mode {
   height: 100%;
   width: 100%;
   border-radius: 999px;
-  background: #60a5fa;
+  background: #818cf8;
   transform-origin: left;
   transform: scaleX(0);
   transition: transform 0.22s ease;
@@ -599,8 +599,8 @@ body.view-mode {
 }
 .updatePrimary {
   width: 100%;
-  background: #2563eb;
-  border: 1px solid #3b82f6;
+  background: #4f46e5;
+  border: 1px solid #6366f1;
   color: #ffffff;
   padding: 8px 14px;
   border-radius: 9px;
@@ -611,8 +611,8 @@ body.view-mode {
   transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
 }
 .updatePrimary:hover:not(:disabled) {
-  background: #1d4ed8;
-  border-color: #60a5fa;
+  background: #4338ca;
+  border-color: #818cf8;
 }
 .updatePrimary:disabled {
   opacity: 0.55;
@@ -627,8 +627,8 @@ body.view-mode {
 }
 #toolbar #pinBarButton[aria-pressed='true'],
 #toolbar #mouseButton[aria-pressed='true'] {
-  background: rgba(59, 130, 246, 0.28);
-  color: #93c5fd;
+  background: rgba(99, 102, 241, 0.28);
+  color: #a5b4fc;
 }
 #toolbar #sound[aria-pressed='false'] {
   background: rgba(239, 68, 68, 0.18);
@@ -687,7 +687,7 @@ body.view-mode {
   inset: 0;
   pointer-events: none;
   z-index: 4;
-  box-shadow: inset 0 0 0 2px rgba(96, 165, 250, 0.68), inset 0 0 26px rgba(59, 130, 246, 0.2);
+  box-shadow: inset 0 0 0 2px rgba(129, 140, 248, 0.68), inset 0 0 26px rgba(99, 102, 241, 0.2);
 }
 #transferStack {
   position: absolute;
@@ -743,15 +743,15 @@ body.view-mode {
   border-radius: 999px;
   padding: 4px 11px;
   min-height: 0;
-  background: rgba(59, 130, 246, 0.34);
-  color: #dbeafe;
+  background: rgba(99, 102, 241, 0.34);
+  color: #e0e7ff;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   flex: none;
 }
 #transferToastAction:hover {
-  background: rgba(59, 130, 246, 0.5);
+  background: rgba(99, 102, 241, 0.5);
   color: #ffffff;
 }
 #transferToastDismiss {
@@ -795,7 +795,7 @@ body.view-mode {
   -webkit-user-select: text;
 }
 .toastClipField:focus {
-  border-color: rgba(59, 130, 246, 0.65);
+  border-color: rgba(99, 102, 241, 0.65);
 }
 .toastPasteField {
   min-height: 32px;
@@ -884,8 +884,8 @@ body.view-mode {
   color: rgba(244, 244, 245, 0.88);
 }
 .tqBadge.dest-clipboard {
-  background: rgba(59, 130, 246, 0.24);
-  color: #bfdbfe;
+  background: rgba(99, 102, 241, 0.24);
+  color: #c7d2fe;
 }
 .tqBadge.dest-desktop,
 .tqBadge.dest-folder {
@@ -927,7 +927,7 @@ body.view-mode {
   height: 100%;
   width: 100%;
   border-radius: 999px;
-  background: #60a5fa;
+  background: #818cf8;
   transform-origin: left;
   transform: scaleX(0);
   transition: transform 0.12s linear;
@@ -1005,8 +1005,8 @@ body.view-mode {
 }
 .dropZone.active {
   transform: translateY(-1px);
-  border-color: #60a5fa;
-  background: rgba(37, 99, 235, 0.36);
+  border-color: #818cf8;
+  background: rgba(79, 70, 229, 0.36);
   color: #ffffff;
 }
 #dropCursorBadge {
@@ -1046,8 +1046,8 @@ body.view-mode {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.46), 0 0 0 0.5px rgba(52, 211, 153, 0.24) inset;
 }
 #dropCursorBadge[data-kind='desktop'] .dropCursorPill {
-  border-color: rgba(96, 165, 250, 0.52);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.46), 0 0 0 0.5px rgba(96, 165, 250, 0.24) inset;
+  border-color: rgba(129, 140, 248, 0.52);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.46), 0 0 0 0.5px rgba(129, 140, 248, 0.24) inset;
 }
 #dropCursorBadge[data-kind='app'] .dropCursorPill {
   border-color: rgba(167, 139, 250, 0.54);
@@ -1071,7 +1071,7 @@ body.view-mode {
 }
 #dropCursorBadge[data-kind='desktop'] .dcbIconDesktop {
   display: block;
-  color: #60a5fa;
+  color: #818cf8;
 }
 #dropCursorBadge[data-kind='app'] .dcbIconApp {
   display: block;
@@ -1197,8 +1197,8 @@ body.view-mode {
 }
 #dockKeyboard:active {
   transform: translate3d(101px, 0, 0) scale(0.94);
-  background: rgba(59, 130, 246, 0.36);
-  border-color: rgba(96, 165, 250, 0.65);
+  background: rgba(99, 102, 241, 0.36);
+  border-color: rgba(129, 140, 248, 0.65);
 }
 @media (min-width: 390px) {
   #mouseDock {
@@ -1291,8 +1291,8 @@ body.view-mode {
 }
 #mouseDock .mouseKey.held .keyShape,
 #mouseDock .mouseKey[aria-pressed='true'] .keyShape {
-  fill: rgba(59, 130, 246, 0.36);
-  stroke: rgba(96, 165, 250, 0.72);
+  fill: rgba(99, 102, 241, 0.36);
+  stroke: rgba(129, 140, 248, 0.72);
 }
 #mouseDock .mouseWheel {
   position: relative;
@@ -1337,9 +1337,9 @@ body.view-mode {
 }
 #mouseDock .mouseWheel.held,
 #mouseDock .mouseWheel.scrolling {
-  border-color: rgba(96, 165, 250, 0.72);
+  border-color: rgba(129, 140, 248, 0.72);
   box-shadow:
-    0 0 0 1px rgba(96, 165, 250, 0.35),
+    0 0 0 1px rgba(129, 140, 248, 0.35),
     inset 0 2px 5px rgba(0, 0, 0, 0.55),
     inset 0 -2px 5px rgba(0, 0, 0, 0.55);
 }
@@ -1487,9 +1487,9 @@ dialog {
   --ink: #f4f4f5;
   --faint: #a1a1aa;
   --line: rgba(255, 255, 255, 0.12);
-  --accent: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.22);
-  --accent-ink: #93c5fd;
+  --accent: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.22);
+  --accent-ink: #a5b4fc;
   position: fixed;
   z-index: 3;
   top: calc(max(12px, env(safe-area-inset-top)) + 52px);
@@ -1967,9 +1967,9 @@ body:not(.touch-mode) .touch-only {
   white-space: nowrap;
 }
 #keyBar button[aria-pressed='true'] {
-  background: rgba(59, 130, 246, 0.42);
-  border-color: rgba(96, 165, 250, 0.65);
-  color: #dbeafe;
+  background: rgba(99, 102, 241, 0.42);
+  border-color: rgba(129, 140, 248, 0.65);
+  color: #e0e7ff;
 }
 #keyBar .keyBarArrows {
   flex: 4 1 0;

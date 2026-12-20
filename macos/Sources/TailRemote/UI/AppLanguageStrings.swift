@@ -112,6 +112,8 @@ extension AppLanguage {
     time.minAgo
     time.hourAgo
     time.dayAgo
+    menu.language
+    menu.languageSystem
     """
 
     private static let rawTables: [(String, String)] = [
@@ -186,6 +188,8 @@ extension AppLanguage {
         {n}m ago
         {n}h ago
         {n}d ago
+        Language
+        Same as System
         """),
         ("zh-Hans", """
         Xremote · 仅本地
@@ -258,6 +262,8 @@ extension AppLanguage {
         {n} 分钟前
         {n} 小时前
         {n} 天前
+        语言
+        跟随系统
         """),
         ("zh-Hant", """
         Xremote · 僅本機
@@ -330,6 +336,8 @@ extension AppLanguage {
         {n} 分鐘前
         {n} 小時前
         {n} 天前
+        語言
+        跟隨系統
         """),
         ("ja", """
         Xremote · ローカル
@@ -402,6 +410,8 @@ extension AppLanguage {
         {n}分前
         {n}時間前
         {n}日前
+        言語
+        システムに合わせる
         """),
         ("ko", """
         Xremote · 로컬
@@ -474,6 +484,8 @@ extension AppLanguage {
         {n}분 전
         {n}시간 전
         {n}일 전
+        언어
+        시스템 설정 따르기
         """),
         ("de", """
         Xremote · Lokal
@@ -546,6 +558,8 @@ extension AppLanguage {
         vor {n} Min.
         vor {n} Std.
         vor {n} T.
+        Sprache
+        Wie System
         """),
         ("fr", """
         Xremote · Local
@@ -618,6 +632,8 @@ extension AppLanguage {
         il y a {n} min
         il y a {n} h
         il y a {n} j
+        Langue
+        Comme le système
         """),
         ("es", """
         Xremote · Local
@@ -690,6 +706,8 @@ extension AppLanguage {
         hace {n} min
         hace {n} h
         hace {n} d
+        Idioma
+        Igual que el sistema
         """),
         ("pt", """
         Xremote · Local
@@ -762,6 +780,8 @@ extension AppLanguage {
         há {n} min
         há {n} h
         há {n} d
+        Idioma
+        Igual ao sistema
         """),
         ("vi", """
         Xremote · Máy này
@@ -834,6 +854,8 @@ extension AppLanguage {
         {n} phút trước
         {n} giờ trước
         {n} ngày trước
+        Ngôn ngữ
+        Theo hệ thống
         """),
     ]
 }

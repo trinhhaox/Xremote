@@ -341,6 +341,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    @objc func chooseLanguage(_ sender: NSMenuItem) {
+        AppLanguage.shared.choose(sender.representedObject as? String)
+        Self.installMainMenu(on: NSApp)
+    }
+
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         let title = startupError ?? (host.access == nil
@@ -372,6 +377,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let updateTitle {
             menu.addItem(withTitle: updateTitle, action: #selector(checkForUpdates), keyEquivalent: "").target = self
         }
+        menu.addItem(.separator())
+        let languageItem = menu.addItem(withTitle: AppLanguage.t("menu.language"), action: nil, keyEquivalent: "")
+        languageItem.submenu = AppLanguage.shared.makeMenu(target: self, action: #selector(chooseLanguage(_:)))
         menu.addItem(.separator())
         menu.addItem(withTitle: AppLanguage.t("menu.quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     }
